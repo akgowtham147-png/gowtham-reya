@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For Reya 💖</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ff4e88, #ff99cc);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: white;
+        }
+
+        h1 {
+            margin-top: 20vh;
+            font-size: 2.5rem;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #fff, 0 0 20px #ff4e88; }
+            to { text-shadow: 0 0 20px #fff, 0 0 40px #ff1a75; }
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            margin: 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #yesBtn {
+            background: #ff1a75;
+            color: white;
+        }
+
+        #noBtn {
+            background: white;
+            color: #ff1a75;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        /* Floating hearts */
+        .hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: red;
+            transform: rotate(45deg);
+            animation: float 6s linear infinite;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: inherit;
+            border-radius: 50%;
+        }
+
+        .heart::before { top: -10px; left: 0; }
+        .heart::after { left: -10px; top: 0; }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(45deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(45deg); opacity: 0; }
+        }
+
+        /* Click heart effect */
+        .click-heart {
+            position: fixed;
+            font-size: 20px;
+            animation: pop 1s ease-out forwards;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+
+        /* Popup */
+        .popup {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .popup-box {
+            background: white;
+            color: #ff1a75;
+            padding: 40px;
+            border-radius: 20px;
+            font-size: 24px;
+            text-align: center;
+            animation: zoom 0.5s ease;
+        }
+
+        @keyframes zoom {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="hearts"></div>
+
+<h1>Will you be my valentine pattottiee!!! Reya??? 💖</h1>
+
+<button id="yesBtn">YES 😍</button>
+<button id="noBtn">NO 😢</button>
+
+<script>
+
+    // Floating hearts background
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+        heart.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 70%)`;
+        document.querySelector(".hearts").appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 300);
+
+    // Click hearts effect
+    document.addEventListener("click", function(e) {
+        const heart = document.createElement("div");
+        heart.classList.add("click-heart");
+        heart.innerHTML = "💖";
+        heart.style.left = e.clientX + "px";
+        heart.style.top = e.clientY + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1000);
+    });
+
+    // NO button runs away
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseover", function() {
+        this.style.position = "absolute";
+        this.style.left = Math.random() * (window.innerWidth - 100) + "px";
+        this.style.top = Math.random() * (window.innerHeight - 50) + "px";
+    });
+
+    // YES button popup + fireworks
+    document.getElementById("yesBtn").addEventListener("click", function() {
+
+        const popup = document.createElement("div");
+        popup.classList.add("popup");
+
+        const box = document.createElement("div");
+        box.classList.add("popup-box");
+
+        box.innerHTML = "💖 Ennaku Theriyum di thangameyyy!! <br><br> I loveeee uuu pattotttieeee!! 💗💗💗";
+
+        popup.appendChild(box);
+        document.body.appendChild(popup);
+
+        // Fireworks burst
+        for (let i = 0; i < 120; i++) {
+            const spark = document.createElement("div");
+            spark.style.position = "fixed";
+            spark.style.width = "8px";
+            spark.style.height = "8px";
+            spark.style.borderRadius = "50%";
+            spark.style.background = `hsl(${Math.random()*360},100%,50%)`;
+            spark.style.left = window.innerWidth/2 + "px";
+            spark.style.top = window.innerHeight/2 + "px";
+            spark.style.zIndex = "1000";
+
+            const angle = Math.random() * 2 * Math.PI;
+            const distance = Math.random() * 300;
+
+            spark.animate([
+                { transform: "translate(0,0)", opacity: 1 },
+                { transform: `translate(${Math.cos(angle)*distance}px, ${Math.sin(angle)*distance}px)`, opacity: 0 }
+            ], {
+                duration: 1000,
+                easing: "ease-out"
+            });
+
+            document.body.appendChild(spark);
+            setTimeout(() => spark.remove(), 1000);
+        }
+    });
+
+</script>
+
+</body>
+</html>
